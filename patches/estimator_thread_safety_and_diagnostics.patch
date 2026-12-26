@@ -1,0 +1,50 @@
+diff --git a/vins/src/estimator/estimator.cpp b/vins/src/estimator/estimator.cpp
+index c77769f..aa3681d 100755
+--- a/vins/src/estimator/estimator.cpp
++++ b/vins/src/estimator/estimator.cpp
+@@ -113,11 +113,17 @@ void Estimator::inputImage(const ImageData &image) {
+     safe_track_image.set(track_image);
+   }
+ 
+-  if (inputImageCount % 2 == 0 || featureBuffer.empty()) {
+-    {
+-      std::lock_guard<std::mutex> lock(featureBufferMutex);
++  bool queued = false;
++  {
++    std::lock_guard<std::mutex> lock(featureBufferMutex);
++
++    if (inputImageCount % 2 == 0 || featureBuffer.empty()) {
+       featureBuffer.push(make_pair(image.timestamp, featureFrame));
++      queued = true;
+     }
++  }
++
++  if (queued) {
+     featureCondition.notify_one();
+   }
+ }
+@@ -1017,6 +1023,24 @@ void Estimator::solveOptimization() {
+ 
+   ceres::Solver::Summary summary;
+   ceres::Solve(ceres_options, &problem, &summary);
++
++  VINS_INFO << "[SOLVER]"
++            << " timestamp_ns="
++            << static_cast<long long>(currentTimestamp * 1e9)
++            << " features=" << featureManager.last_track_num
++            << " initial_cost=" << summary.initial_cost
++            << " final_cost=" << summary.final_cost
++            << " iterations=" << summary.iterations.size()
++            << " duration_ms="
++            << summary.total_time_in_seconds * 1000.0
++            << " budget_ms="
++            << ceres_options.max_solver_time_in_seconds * 1000.0
++            << " usable=" << summary.IsSolutionUsable()
++            << " termination=" << summary.BriefReport();
++
++  if (!summary.IsSolutionUsable()) {
++    VINS_WARN << "[SOLVER_FAILURE] " << summary.message;
++  }
+ }
+ 
+ void Estimator::processOldMarginalization() {
