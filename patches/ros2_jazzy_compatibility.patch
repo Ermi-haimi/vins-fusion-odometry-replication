@@ -1,0 +1,20 @@
+diff --git a/src/vins_estimator.cpp b/src/vins_estimator.cpp
+index 48d7e48..707b8b0 100755
+--- a/src/vins_estimator.cpp
++++ b/src/vins_estimator.cpp
+@@ -1,4 +1,4 @@
+-#include <cv_bridge/cv_bridge.h>
++#include <cv_bridge/cv_bridge.hpp>
+ #include <vins_fusion_ros2/vins_estimator.h>
+ 
+ VinsEstimator::VinsEstimator() : rclcpp::Node("vins_estimator") {
+diff --git a/src/visualization.cpp b/src/visualization.cpp
+index 130f03c..f5e84aa 100755
+--- a/src/visualization.cpp
++++ b/src/visualization.cpp
+@@ -1,4 +1,4 @@
+-#include <cv_bridge/cv_bridge.h>
++#include <cv_bridge/cv_bridge.hpp>
+ #include <vins_fusion_ros2/visualization.h>
+ 
+ TimeStampSec fromMsg(const builtin_interfaces::msg::Time &msg) {
