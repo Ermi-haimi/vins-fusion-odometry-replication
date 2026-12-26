@@ -84,3 +84,34 @@ immediately returns false, disabling failure recovery.
 
 The initial cause of divergence remains under investigation.
 Run 1 is retained as a failed experimental baseline.
+
+## Experiment 3 - Increased solver time budget
+
+### Hypothesis
+
+A limited optimization time budget may contribute
+to estimator instability inside VirtualBox.
+
+### Configuration
+
+- Dataset: EuRoC MH_03_medium
+- Playback rate: 0.2x
+- RViz: Disabled
+- Configured solver budget: 0.10 seconds
+- Maximum iterations: 8
+
+### Observations
+
+Estimated displacement remained plausible until
+approximately 24.5 seconds of monitored sensor time.
+
+At 26.5 seconds, estimated displacement reached
+573.720 metres, indicating severe divergence.
+
+### Conclusion
+
+Increasing the configured optimization time budget
+did not prevent divergence in this experiment.
+
+Further investigation will focus on solver diagnostics,
+thread synchronization and IMU integration.
