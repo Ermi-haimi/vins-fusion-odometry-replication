@@ -27,3 +27,6 @@ results/metrics/*
 .idea/
 .DS_Store
 Thumbs.db
+!results/trajectories/S23_walk1.txt
+!results/trajectories/S23_walk2.txt
+!results/trajectories/S23_walk3.txt

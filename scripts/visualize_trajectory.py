@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import time
+import sys
 import rclpy
 import numpy as np
 
@@ -14,9 +15,10 @@ from rclpy.qos import (
     ReliabilityPolicy
 )
 
+run = sys.argv[1] if len(sys.argv) > 1 else "MH03_run6"
 file = (
     Path(__file__).resolve().parents[1]
-    / "results/trajectories/MH03_run6.txt"
+    / f"results/trajectories/{run}.txt"
 )
 
 data = np.loadtxt(file)
@@ -59,7 +61,7 @@ def publish():
     publisher.publish(path)
     rclpy.spin_once(node, timeout_sec=0.001)
 
-print("VINS-Fusion | EuRoC MH03 | Stereo + IMU")
+print(f"VINS-Fusion | recorded trajectory: {run}")
 print("Recorded poses:", len(poses))
 print("Waiting for RViz Path display...")
 

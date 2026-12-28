@@ -16,6 +16,7 @@ p.add_argument("calibration",type=Path,help="s23_pinhole.yaml")
 p.add_argument("--run",default="S23_walk1")
 p.add_argument("--rate",type=float,default=0.2)
 p.add_argument("--port-side",choices=["right","left"],default="right")
+p.add_argument("--fixed-extrinsics", action="store_true")
 a = p.parse_args()
 if not a.run.isidentifier() or a.rate <= 0:
     p.error("Invalid run name or rate")
@@ -38,7 +39,7 @@ def put(key,value):
     if n!=1:
         raise ValueError(f"Missing/duplicate config key: {key}")
 for key,value in {"cam0_calib":'"s23_pinhole.yaml"',"image_width":1280,
-                  "image_height":720,"estimate_extrinsic":1,"show_track":0,
+                  "image_height":720,"estimate_extrinsic":0 if a.fixed_extrinsics else 1,"show_track":0,
                   "save_image":0,"output_path":f'"{out.parent}/"',"estimate_td":0}.items():
     put(key,value)
 # Android portrait axes: x right, y toward phone top, z out of screen.

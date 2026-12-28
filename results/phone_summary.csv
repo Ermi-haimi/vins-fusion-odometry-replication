@@ -1,0 +1,4 @@
+run,poses,duration_s,maximum_displacement_m,endpoint_displacement_m,estimated_path_length_m,outcome
+S23_walk1,1243,41.434557,606.880384,606.880384,1661.164757,DIVERGED
+S23_walk2,1243,41.434557,803.464652,803.464652,1567.258129,DIVERGED
+S23_walk3,1796,59.835101,761.206369,756.254675,6325.79861,DIVERGED
