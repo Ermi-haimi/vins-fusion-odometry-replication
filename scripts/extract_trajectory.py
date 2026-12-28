@@ -7,12 +7,15 @@ import rosbag2_py
 from rclpy.serialization import deserialize_message
 from nav_msgs.msg import Odometry
 
-bag_path = Path.home() / "output/MH03_run1"
+import sys
+run = sys.argv[1] if len(sys.argv) > 1 else "MH03_run1"
+
+bag_path = Path.home() / f"output/{run}"
 
 output = (
     Path.home()
     / "vins-fusion-odometry-replication"
-    / "results/trajectories/MH03_run1.txt"
+    / f"results/trajectories/{run}.txt"
 )
 
 output.parent.mkdir(parents=True, exist_ok=True)
